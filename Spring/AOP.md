@@ -8,7 +8,7 @@ AOP는 관점 지향 프로그래밍(Aspect-Oriented Programming)의 약자로, 
 
 예를 들어 회원 관리, 주문 관리, 결제 관리 기능이 존재하는 애플리케이션에서 각 기능을 수행할 때 실행 시간 측정, 로깅, 트랜잭션 관리 등의 작업을 공통적으로 수행해야 할 수 있다.
 
-<a href="./images/01_cross_cutting.png"><img src="./images/01_cross_cutting.png" alt="여러 모듈의 핵심 기능에 걸쳐 공통적으로 필요한 부가 기능" width="460"></a>
+<a href="./images/01_cross_cutting.png"><img src="./images/01_cross_cutting.png" alt="여러 모듈의 핵심 기능에 걸쳐 공통적으로 필요한 부가 기능" width="510"></a>
 
 이때 애플리케이션에서 실제로 제공하고자 하는 기능을 **핵심 관심사(Core Concern)**, 여러 핵심 기능에 걸쳐 공통적으로 적용되는 기능을 **횡단 관심사(Cross-Cutting Concern)**라고 한다.
 
@@ -88,7 +88,7 @@ public void register() {
 
 별도로 실행 시간을 측정하는 기능을 정의하고, 해당 기능을 어떤 클래스의 어떤 메서드에 적용할 것인지 설정할 수 있다.
 
-<a href="./images/02_util_vs_aop.png"><img src="./images/02_util_vs_aop.png" alt="일반적인 공통 기능 분리와 AOP의 차이" width="580"></a>
+<a href="./images/02_util_vs_aop.png"><img src="./images/02_util_vs_aop.png" alt="일반적인 공통 기능 분리와 AOP의 차이" width="640"></a>
 
 이를 통해 핵심 기능을 담당하는 객체는 자신이 수행해야 하는 핵심 기능에만 집중할 수 있으며, 공통적으로 사용되는 부가 기능은 별도로 관리할 수 있다.
 
@@ -156,7 +156,7 @@ Spring은 `AccountController`에 의존성을 주입할 때 원본 `AccountServi
 
 따라서 `AccountController`에서 `transfer()`를 호출하면 실제 객체의 메서드가 바로 실행되는 것이 아니라 프록시 객체를 거쳐 실행된다.
 
-<a href="./images/03_proxy_transaction.png"><img src="./images/03_proxy_transaction.png" alt="프록시를 통해 핵심 기능의 실행 전후에 부가 기능을 적용하는 구조" width="560"></a>
+<a href="./images/03_proxy_transaction.png"><img src="./images/03_proxy_transaction.png" alt="프록시를 통해 핵심 기능의 실행 전후에 부가 기능을 적용하는 구조" width="620"></a>
 
 클라이언트인 `AccountController`는 자신이 프록시 객체를 사용하고 있다는 사실을 알 필요가 없다. 기존과 동일한 방식으로 메서드를 호출하면 된다.
 
@@ -172,7 +172,7 @@ Spring AOP는 실행 중에 프록시 클래스를 동적으로 생성하는 기
 
 원본 객체가 구현하는 인터페이스를 프록시 클래스도 구현하도록 생성하는 방식이다.
 
-<a href="./images/04_jdk_proxy.png"><img src="./images/04_jdk_proxy.png" alt="JDK Dynamic Proxy의 인터페이스 구현 관계" width="440"></a>
+<a href="./images/04_jdk_proxy.png"><img src="./images/04_jdk_proxy.png" alt="JDK Dynamic Proxy의 인터페이스 구현 관계" width="480"></a>
 
 원본 객체와 프록시 객체가 동일한 인터페이스를 구현하기 때문에 클라이언트는 해당 인터페이스 타입으로 원본 객체와 프록시 객체를 모두 참조할 수 있다.
 
@@ -184,7 +184,7 @@ ServiceInterface service = proxy;
 
 원본 객체의 클래스를 상속하는 하위 클래스를 프록시 클래스로 생성하는 방식이다.
 
-<a href="./images/05_cglib_proxy.png"><img src="./images/05_cglib_proxy.png" alt="CGLIB 프록시의 상속 관계" width="420"></a>
+<a href="./images/05_cglib_proxy.png"><img src="./images/05_cglib_proxy.png" alt="CGLIB 프록시의 상속 관계" width="460"></a>
 
 CGLIB 방식으로 `AccountService`에 대한 프록시를 생성한다고 가정하면 다음과 같은 구조로 이해할 수 있다.
 
@@ -297,7 +297,7 @@ public interface MethodInterceptor extends Interceptor {
 
 `TransactionInterceptor`와 `CacheInterceptor`는 이 인터페이스를 구현하고 있다.
 
-<a href="./images/06_interceptor_interface.png"><img src="./images/06_interceptor_interface.png" alt="MethodInterceptor 인터페이스와 구현 클래스" width="540"></a>
+<a href="./images/06_interceptor_interface.png"><img src="./images/06_interceptor_interface.png" alt="MethodInterceptor 인터페이스와 구현 클래스" width="590"></a>
 
 `MethodInterceptor`라는 인터페이스를 이용하면 어떤 종류의 부가 기능을 수행하는 Interceptor인지 알 필요 없이 `invoke()` 메서드를 호출할 수 있다.
 
@@ -455,7 +455,7 @@ return interceptor.invoke(this);
 
 실제 Spring의 `ReflectiveMethodInvocation`도 이러한 방식으로 인터셉터 체인의 실행을 진행한다.
 
-<a href="./images/07_invocation_structure.png"><img src="./images/07_invocation_structure.png" alt="MethodInvocation이 인터셉터와 원본 메서드의 실행을 담당하는 구조" width="560"></a>
+<a href="./images/07_invocation_structure.png"><img src="./images/07_invocation_structure.png" alt="MethodInvocation이 인터셉터와 원본 메서드의 실행을 담당하는 구조" width="620"></a>
 
 ### 3.6 Interceptor 내부의 동작
 
@@ -549,7 +549,7 @@ currentIndex = -1
 
 이후 실제 실행 과정을 순서대로 살펴보자.
 
-<a href="./images/08_chain_execution.png"><img src="./images/08_chain_execution.png" alt="인터셉터 체인의 실행 순서와 currentIndex 변화" width="760"></a>
+<a href="./images/08_chain_execution.png"><img src="./images/08_chain_execution.png" alt="인터셉터 체인의 실행 순서와 currentIndex 변화" width="840"></a>
 
 > 트랜잭션 Interceptor가 먼저 실행되도록 구성했다고 가정한 예시이다. 실제 실행 순서는 설정에 따라 달라진다.
 
@@ -639,7 +639,7 @@ Reflection을 이용하면 호출할 메서드를 코드에 직접 지정하지 
 
 ### 3.9 지금까지의 구조 정리
 
-<a href="./images/09_invocation_summary.png"><img src="./images/09_invocation_summary.png" alt="프록시, MethodInvocation, Interceptor, 원본 객체 사이의 호출 관계" width="480"></a>
+<a href="./images/09_invocation_summary.png"><img src="./images/09_invocation_summary.png" alt="프록시, MethodInvocation, Interceptor, 원본 객체 사이의 호출 관계" width="530"></a>
 
 | 구성 요소 | 담당하는 역할 |
 |---|---|
@@ -675,7 +675,7 @@ Spring AOP에서 일반적인 메서드 단위의 부가 기능을 적용할 때
 
 이러한 Advisor는 크게 Pointcut과 Advice로 구성된다.
 
-<a href="./images/10_advisor_structure.png"><img src="./images/10_advisor_structure.png" alt="Advisor의 Pointcut과 Advice 구성" width="540"></a>
+<a href="./images/10_advisor_structure.png"><img src="./images/10_advisor_structure.png" alt="Advisor의 Pointcut과 Advice 구성" width="590"></a>
 
 실제 인터페이스의 주요 부분은 다음과 같다.
 
@@ -770,7 +770,7 @@ public interface MethodInterceptor extends Interceptor {
 }
 ```
 
-<a href="./images/11_advice_hierarchy.png"><img src="./images/11_advice_hierarchy.png" alt="Advice, Interceptor, MethodInterceptor의 상속 관계" width="540"></a>
+<a href="./images/11_advice_hierarchy.png"><img src="./images/11_advice_hierarchy.png" alt="Advice, Interceptor, MethodInterceptor의 상속 관계" width="590"></a>
 
 따라서 `TransactionInterceptor` 객체는 `Advice` 타입의 참조 변수에 대입할 수 있다.
 
@@ -804,7 +804,7 @@ if (/* @Cacheable이 존재하는가? */) {
 
 하지만 Advisor를 이용하면 적용 대상을 판별하는 방법과 적용할 부가 기능을 자동 프록시 생성기의 외부에서 제공할 수 있다.
 
-<a href="./images/12_advisor_auto_proxy.png"><img src="./images/12_advisor_auto_proxy.png" alt="트랜잭션 Advisor와 캐싱 Advisor를 이용하는 자동 프록시 생성기" width="560"></a>
+<a href="./images/12_advisor_auto_proxy.png"><img src="./images/12_advisor_auto_proxy.png" alt="트랜잭션 Advisor와 캐싱 Advisor를 이용하는 자동 프록시 생성기" width="620"></a>
 
 자동 프록시 생성기는 트랜잭션이 무엇인지, 캐싱이 무엇인지, 어떤 어노테이션을 검사해야 하는지 알 필요가 없다.
 
@@ -863,7 +863,7 @@ BeanDefinition에는 Bean의 클래스 정보, 스코프, 지연 초기화 여�
 
 **BeanDefinition을 등록하는 것과 실제 Bean 객체를 생성하여 보관하는 것은 서로 다른 과정이다.**
 
-<a href="./images/13_bean_definition.png"><img src="./images/13_bean_definition.png" alt="BeanDefinition 목록과 싱글톤 객체 저장소" width="560"></a>
+<a href="./images/13_bean_definition.png"><img src="./images/13_bean_definition.png" alt="BeanDefinition 목록과 싱글톤 객체 저장소" width="620"></a>
 
 따라서 아직 실제 객체가 생성되지 않은 상태에서도 Spring은 자신이 어떤 객체를 생성하고 관리해야 하는지 알고 있다.
 
@@ -871,7 +871,7 @@ BeanDefinition에는 Bean의 클래스 정보, 스코프, 지연 초기화 여�
 
 일반적인 Spring Bean의 생성 과정은 다음과 같이 이루어진다.
 
-<a href="./images/14_bean_lifecycle.png"><img src="./images/14_bean_lifecycle.png" alt="일반적인 싱글톤 Bean의 생성 과정" width="560"></a>
+<a href="./images/14_bean_lifecycle.png"><img src="./images/14_bean_lifecycle.png" alt="일반적인 싱글톤 Bean의 생성 과정" width="620"></a>
 
 위 그림은 순환 의존성이 없는 일반적인 싱글톤 Bean의 생성 과정이다. 생성자 주입은 객체 생성 단계에서 이루어진다.
 
@@ -925,7 +925,7 @@ UserService service = new UserService(repository);
 
 즉, `UserService` 객체를 생성하기 위해서는 의존성을 먼저 확보해야 하며, 생성자를 호출하여 객체를 생성하는 과정에서 의존성 주입도 함께 이루어진다.
 
-<a href="./images/15_injection_comparison.png"><img src="./images/15_injection_comparison.png" alt="필드 주입과 생성자 주입의 차이" width="580"></a>
+<a href="./images/15_injection_comparison.png"><img src="./images/15_injection_comparison.png" alt="필드 주입과 생성자 주입의 차이" width="640"></a>
 
 #### Bean의 초기화란?
 
@@ -972,7 +972,7 @@ Spring의 의존성 주입은 컨테이너에서 관리하는 Bean의 참조를 
 
 예를 들어 다음과 같은 의존 관계가 존재한다고 가정해 보자.
 
-<a href="./images/16_bean_dependencies.png"><img src="./images/16_bean_dependencies.png" alt="Controller → Service → Repository 의존 관계" width="480"></a>
+<a href="./images/16_bean_dependencies.png"><img src="./images/16_bean_dependencies.png" alt="Controller → Service → Repository 의존 관계" width="530"></a>
 
 ```java
 @Service
@@ -1004,7 +1004,7 @@ Spring이 `UserController`를 생성하려고 할 때 `UserService`가 필요하
 
 하지만 아직 생성되지 않았다면 `UserService`를 먼저 생성해야 한다. 그리고 `UserService`를 생성하기 위해 `UserRepository`가 필요하다면 마찬가지로 `UserRepository`를 먼저 생성한다.
 
-<a href="./images/17_dependency_creation.png"><img src="./images/17_dependency_creation.png" alt="아직 생성되지 않은 의존 대상 Bean부터 생성하는 과정" width="580"></a>
+<a href="./images/17_dependency_creation.png"><img src="./images/17_dependency_creation.png" alt="아직 생성되지 않은 의존 대상 Bean부터 생성하는 과정" width="640"></a>
 
 결과적으로 위와 같은 순서에서는 이미 생성 및 관리되고 있는 `UserRepository` Bean의 참조를 `UserService`에 주입하고, 이후 생성이 완료된 `UserService` Bean의 참조를 `UserController`에 주입하게 된다.
 
@@ -1108,7 +1108,7 @@ public class OrderService {
 
 그리고 Spring AOP에 트랜잭션 Advisor와 캐싱 Advisor가 등록되어 있다고 가정한다.
 
-<a href="./images/18_proxy_selection.png"><img src="./images/18_proxy_selection.png" alt="각 Bean에 적용 가능한 Advisor 탐색 및 프록시 생성 여부 판단" width="580"></a>
+<a href="./images/18_proxy_selection.png"><img src="./images/18_proxy_selection.png" alt="각 Bean에 적용 가능한 Advisor 탐색 및 프록시 생성 여부 판단" width="640"></a>
 
 자동 프록시 생성기의 판단 로직을 단순화하면 다음과 같다.
 
@@ -1213,7 +1213,7 @@ advised.addAdvisors(eligibleAdvisors);
 
 즉, `eligibleAdvisors`의 Advisor 참조들이 `AdvisedSupport`의 `advisors` 목록에 저장되는 것이다.
 
-<a href="./images/19_eligible_advisors.png"><img src="./images/19_eligible_advisors.png" alt="eligibleAdvisors가 AdvisedSupport의 advisors에 전달되는 과정" width="560"></a>
+<a href="./images/19_eligible_advisors.png"><img src="./images/19_eligible_advisors.png" alt="eligibleAdvisors가 AdvisedSupport의 advisors에 전달되는 과정" width="620"></a>
 
 | 변수명 | 의미 |
 |---|---|
@@ -1242,7 +1242,7 @@ singletonObjects.put("userService", target);
 singletonObjects.put("userService", proxy);
 ```
 
-<a href="./images/20_singleton_proxy.png"><img src="./images/20_singleton_proxy.png" alt="싱글톤 저장소, 프록시, AdvisedSupport, 원본 객체의 참조 관계" width="580"></a>
+<a href="./images/20_singleton_proxy.png"><img src="./images/20_singleton_proxy.png" alt="싱글톤 저장소, 프록시, AdvisedSupport, 원본 객체의 참조 관계" width="640"></a>
 
 따라서 다른 Bean에서 `UserService`의 참조가 필요하다면 생성된 프록시 객체의 참조가 주입된다.
 
@@ -1375,7 +1375,7 @@ class UserServiceProxy extends UserService {
 
 여기서 프록시가 수행하는 작업은 다음과 같다.
 
-<a href="./images/21_proxy_method_call.png"><img src="./images/21_proxy_method_call.png" alt="프록시의 메서드 호출 처리 과정" width="580"></a>
+<a href="./images/21_proxy_method_call.png"><img src="./images/21_proxy_method_call.png" alt="프록시의 메서드 호출 처리 과정" width="640"></a>
 
 프록시의 메서드 내부에는 트랜잭션을 직접 시작하고 종료하거나 캐싱 기능을 직접 수행하는 코드가 존재하지 않는다.
 
@@ -1442,7 +1442,7 @@ class AdvisedSupport {
 
 여기서는 모든 Advisor가 `PointcutAdvisor`이고 Advice가 `MethodInterceptor`라고 가정하였다.
 
-<a href="./images/22_interceptor_selection.png"><img src="./images/22_interceptor_selection.png" alt="호출된 메서드에 따른 Interceptor 선택" width="680"></a>
+<a href="./images/22_interceptor_selection.png"><img src="./images/22_interceptor_selection.png" alt="호출된 메서드에 따른 Interceptor 선택" width="750"></a>
 
 이렇게 만들어진 목록이 바로 앞에서 공부한 인터셉터 체인이다.
 
@@ -1513,7 +1513,7 @@ for (Advisor advisor : advisors) {
 
 따라서 Spring에 존재하는 모든 후보 Advisor를 다시 검사하는 것이 아니라 현재 프록시에 연결된 Advisor들을 검사한다.
 
-<a href="./images/23_advisor_chain_comparison.png"><img src="./images/23_advisor_chain_comparison.png" alt="Bean 단위의 Advisor 선별과 메서드 단위의 Interceptor 선별" width="580"></a>
+<a href="./images/23_advisor_chain_comparison.png"><img src="./images/23_advisor_chain_comparison.png" alt="Bean 단위의 Advisor 선별과 메서드 단위의 Interceptor 선별" width="640"></a>
 
 | 구분 | 자동 프록시 생성기 | AdvisedSupport의 호출 처리 |
 |---|---|---|
@@ -1664,7 +1664,7 @@ class UserServiceProxy extends UserService {
 
 기존 코드에서 수행하던 공통적인 작업들을 `handleCall()`이라는 메서드로 옮긴 것이다.
 
-<a href="./images/24_handle_call.png"><img src="./images/24_handle_call.png" alt="프록시 내부의 공통 호출 처리 메서드 handleCall" width="580"></a>
+<a href="./images/24_handle_call.png"><img src="./images/24_handle_call.png" alt="프록시 내부의 공통 호출 처리 메서드 handleCall" width="640"></a>
 
 동일한 `handleCall()`을 호출하더라도 전달받은 `method`가 다르기 때문에 `advised.getInterceptors()`에서 반환하는 Interceptor 목록이 달라진다.
 
@@ -1800,7 +1800,7 @@ ProxyHandler handler = new ProxyHandler(advised);
 UserServiceProxy proxy = new UserServiceProxy(handler);
 ```
 
-<a href="./images/25_handler_separation.png"><img src="./images/25_handler_separation.png" alt="공통 호출 처리 로직을 ProxyHandler로 분리하기 전과 후" width="560"></a>
+<a href="./images/25_handler_separation.png"><img src="./images/25_handler_separation.png" alt="공통 호출 처리 로직을 ProxyHandler로 분리하기 전과 후" width="620"></a>
 
 기존에 프록시가 직접 가지고 있던 `AdvisedSupport`의 참조가 사라진 것이 아니라, 공통 호출 처리 로직을 담당하는 객체로 이동한 것이다.
 
@@ -1867,7 +1867,7 @@ for (Advisor advisor : advisors) {
 
 Advisor 목록과 인터셉터 체인 캐시는 서로 다른 정보를 가지고 있다.
 
-<a href="./images/26_advisor_vs_cache.png"><img src="./images/26_advisor_vs_cache.png" alt="AdvisedSupport의 Advisor 목록과 메서드별 인터셉터 체인 캐시" width="580"></a>
+<a href="./images/26_advisor_vs_cache.png"><img src="./images/26_advisor_vs_cache.png" alt="AdvisedSupport의 Advisor 목록과 메서드별 인터셉터 체인 캐시" width="640"></a>
 
 Advisor 목록이 존재한다는 것은 해당 Bean에 어떤 부가 기능을 적용할 가능성이 있는지 알고 있다는 뜻이다.
 
@@ -1930,7 +1930,7 @@ class AdvisedSupport {
 
 실제 Spring의 `AdvisedSupport`도 인터셉터 체인 캐싱을 담당한다. 위 코드는 원리를 설명하기 위해 동시성 처리, 캐시 무효화 등 세부 구현을 생략한 것이다.
 
-<a href="./images/27_chain_cache_flow.png"><img src="./images/27_chain_cache_flow.png" alt="인터셉터 체인 캐싱 과정: Cache Miss와 Cache Hit" width="620"></a>
+<a href="./images/27_chain_cache_flow.png"><img src="./images/27_chain_cache_flow.png" alt="인터셉터 체인 캐싱 과정: Cache Miss와 Cache Hit" width="680"></a>
 
 빈 캐시에서 시작한다고 가정한 예시이다. 실제로는 프록시 구성 과정에서도 인터셉터 체인 정보가 조회될 수 있다.
 
@@ -1951,7 +1951,7 @@ userService.deleteUser(20L);
 
 따라서 인터셉터 목록을 재사용하더라도 MethodInvocation 구현 객체는 별도로 생성한다.
 
-<a href="./images/28_invocation_chain_reuse.png"><img src="./images/28_invocation_chain_reuse.png" alt="서로 다른 MethodInvocation 객체가 동일한 인터셉터 체인을 참조하는 구조" width="560"></a>
+<a href="./images/28_invocation_chain_reuse.png"><img src="./images/28_invocation_chain_reuse.png" alt="서로 다른 MethodInvocation 객체가 동일한 인터셉터 체인을 참조하는 구조" width="620"></a>
 
 ### 6.8 정적 Pointcut과 동적 Pointcut
 
@@ -1998,7 +1998,7 @@ transfer(1000000);  // 추가 보안 검사 적용
 
 ### 6.9 현재까지의 프록시 내부 구조 정리
 
-<a href="./images/29_proxy_internal_structure.png"><img src="./images/29_proxy_internal_structure.png" alt="학습용 클래스를 기준으로 표현한 Spring AOP의 내부 구조" width="500"></a>
+<a href="./images/29_proxy_internal_structure.png"><img src="./images/29_proxy_internal_structure.png" alt="학습용 클래스를 기준으로 표현한 Spring AOP의 내부 구조" width="550"></a>
 
 각 객체의 역할을 구분하면 다음과 같다.
 
@@ -2124,7 +2124,7 @@ public class LoggingAspect {
 
 개발자가 작성한 Aspect 클래스 자체가 MethodInterceptor를 구현하는 것은 아니며, Spring이 해당 부가 기능을 인터셉터 체인에서 실행할 수 있도록 필요한 객체를 구성한다.
 
-<a href="./images/30_aspect_vs_advisor.png"><img src="./images/30_aspect_vs_advisor.png" alt="Advisor 직접 등록과 @Aspect를 이용한 Advisor 구성 비교" width="560"></a>
+<a href="./images/30_aspect_vs_advisor.png"><img src="./images/30_aspect_vs_advisor.png" alt="Advisor 직접 등록과 @Aspect를 이용한 Advisor 구성 비교" width="620"></a>
 
 두 방식은 Advisor를 구성하는 방법에 차이가 있을 뿐, 이후 프록시의 생성 및 메서드 호출 처리 과정에서는 앞에서 공부한 Spring AOP의 동작 구조를 이용한다.
 
@@ -2198,7 +2198,7 @@ public class ProxyTransactionManagementConfiguration {
 
 이렇게 등록된 Advisor는 일반적인 Spring AOP의 자동 프록시 생성 과정에서 사용된다.
 
-<a href="./images/31_transaction_advisor.png"><img src="./images/31_transaction_advisor.png" alt="트랜잭션 관리 기능 활성화와 Advisor 등록 및 프록시 생성" width="560"></a>
+<a href="./images/31_transaction_advisor.png"><img src="./images/31_transaction_advisor.png" alt="트랜잭션 관리 기능 활성화와 Advisor 등록 및 프록시 생성" width="620"></a>
 
 `@Transactional` 어노테이션 자체에 프록시를 생성하는 로직이나 트랜잭션을 관리하는 로직이 존재하는 것은 아니다.
 
@@ -2219,7 +2219,7 @@ Spring이 미리 등록한 트랜잭션 Advisor의 적용 조건을 판단하기
 
 `TransactionInterceptor`는 실제 트랜잭션 관리 기능을 수행하기 위해 별도의 TransactionManager를 이용한다.
 
-<a href="./images/32_transaction_manager.png"><img src="./images/32_transaction_manager.png" alt="TransactionInterceptor와 TransactionManager, MethodInvocation의 역할" width="560"></a>
+<a href="./images/32_transaction_manager.png"><img src="./images/32_transaction_manager.png" alt="TransactionInterceptor와 TransactionManager, MethodInvocation의 역할" width="620"></a>
 
 일반적인 동기 방식의 트랜잭션 관리에서는 `PlatformTransactionManager`라는 공통 인터페이스를 이용한다.
 
@@ -2274,7 +2274,7 @@ public void register() {
 
 이때 `this`는 프록시 객체가 아니라 현재 메서드를 실행하고 있는 원본 `UserService` 객체를 의미하기 때문이다.
 
-<a href="./images/33_self_invocation.png"><img src="./images/33_self_invocation.png" alt="외부에서 직접 호출하는 경우와 자기 호출의 차이" width="580"></a>
+<a href="./images/33_self_invocation.png"><img src="./images/33_self_invocation.png" alt="외부에서 직접 호출하는 경우와 자기 호출의 차이" width="640"></a>
 
 이처럼 동일한 객체 내부에서 다른 메서드를 호출하여 프록시를 거치지 않게 되는 문제를 Self-Invocation 문제라고 한다.
 
@@ -2321,7 +2321,7 @@ class UserServiceProxy extends UserService {
 
 따라서 CGLIB는 이러한 메서드의 호출을 가로채도록 프록시를 구성할 수 없다.
 
-<a href="./images/34_override_limits.png"><img src="./images/34_override_limits.png" alt="CGLIB의 메서드 오버라이딩 가능 여부 비교" width="500"></a>
+<a href="./images/34_override_limits.png"><img src="./images/34_override_limits.png" alt="CGLIB의 메서드 오버라이딩 가능 여부 비교" width="550"></a>
 
 따라서 다음과 같이 `private` 메서드에 `@Transactional`을 선언하더라도 일반적인 프록시 기반 트랜잭션 관리 기능이 별도로 적용되지 않는다.
 
@@ -2355,13 +2355,13 @@ JDK Dynamic Proxy는 상속 방식이 아니라 인터페이스를 구현하는 
 
 ### 10.1 애플리케이션 초기화 및 프록시 생성 과정
 
-<a href="./images/35_proxy_creation_summary.png"><img src="./images/35_proxy_creation_summary.png" alt="BeanDefinition 등록부터 프록시 생성 및 의존성 주입까지의 전체 과정" width="580"></a>
+<a href="./images/35_proxy_creation_summary.png"><img src="./images/35_proxy_creation_summary.png" alt="BeanDefinition 등록부터 프록시 생성 및 의존성 주입까지의 전체 과정" width="640"></a>
 
 프록시가 필요한 Bean의 일반적인 생성 과정이다. 적용 가능한 Advisor가 없다면 원본 객체가 그대로 사용된다.
 
 ### 10.2 실제 메서드 호출 과정
 
-<a href="./images/36_method_execution_summary.png"><img src="./images/36_method_execution_summary.png" alt="프록시, 호출 처리 객체, MethodInvocation, TransactionInterceptor를 통한 메서드 호출 과정" width="620"></a>
+<a href="./images/36_method_execution_summary.png"><img src="./images/36_method_execution_summary.png" alt="프록시, 호출 처리 객체, MethodInvocation, TransactionInterceptor를 통한 메서드 호출 과정" width="680"></a>
 
 TransactionInterceptor만 적용된 일반적인 동기 방식의 메서드 호출 예시이다.
 
