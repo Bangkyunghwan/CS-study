@@ -2401,30 +2401,3 @@ Spring AOP에서는 이러한 기능을 범용적으로 사용할 수 있도록 
 따라서 새로운 부가 기능을 적용할 때마다 프록시 클래스를 직접 구현하거나 기존의 프록시 생성 기능을 수정할 필요 없이, 적용 조건과 부가 기능을 정의하면 된다.
 
 Spring은 이러한 AOP 구조를 활용하여 `@Transactional`, `@Cacheable` 등의 기능도 제공하고 있다.
-
----
-
-## 참고 자료
-
-**Spring 공식 문서**
-
-- [AOP Concepts](https://docs.spring.io/spring-framework/reference/core/aop/introduction-defn.html)
-- [Proxying Mechanisms](https://docs.spring.io/spring-framework/reference/core/aop/proxying.html)
-- [Spring Boot - Aspect-Oriented Programming](https://docs.spring.io/spring-boot/reference/features/aop.html)
-- [Pointcut API](https://docs.spring.io/spring-framework/reference/core/aop-api/pointcuts.html)
-- [Advice API](https://docs.spring.io/spring-framework/reference/core/aop-api/advice.html)
-- [Dependency Injection](https://docs.spring.io/spring-framework/reference/core/beans/dependencies/factory-collaborators.html)
-- [Bean Lifecycle](https://docs.spring.io/spring-framework/reference/core/beans/factory-nature.html)
-- [Container Extension Points](https://docs.spring.io/spring-framework/reference/core/beans/factory-extension.html)
-
-**Spring Framework 소스 코드**
-
-| 클래스 | 확인할 수 있는 내용 |
-|---|---|
-| [ReflectiveMethodInvocation](https://github.com/spring-projects/spring-framework/blob/main/spring-aop/src/main/java/org/springframework/aop/framework/ReflectiveMethodInvocation.java) | proceed() 및 인터셉터 체인 실행 |
-| [AdvisedSupport](https://github.com/spring-projects/spring-framework/blob/main/spring-aop/src/main/java/org/springframework/aop/framework/AdvisedSupport.java) | 프록시 설정 정보와 인터셉터 체인 캐싱 |
-| [DefaultAdvisorChainFactory](https://github.com/spring-projects/spring-framework/blob/main/spring-aop/src/main/java/org/springframework/aop/framework/DefaultAdvisorChainFactory.java) | Advisor를 이용한 Interceptor 선택 |
-| [CglibAopProxy](https://github.com/spring-projects/spring-framework/blob/main/spring-aop/src/main/java/org/springframework/aop/framework/CglibAopProxy.java) | DynamicAdvisedInterceptor 및 호출 처리 |
-| [AbstractAutoProxyCreator](https://github.com/spring-projects/spring-framework/blob/main/spring-aop/src/main/java/org/springframework/aop/framework/autoproxy/AbstractAutoProxyCreator.java) | Bean 후처리 및 프록시 생성 |
-| [AbstractAdvisorAutoProxyCreator](https://github.com/spring-projects/spring-framework/blob/main/spring-aop/src/main/java/org/springframework/aop/framework/autoproxy/AbstractAdvisorAutoProxyCreator.java) | 적용 가능한 Advisor 탐색 |
-| [ProxyTransactionManagementConfiguration](https://github.com/spring-projects/spring-framework/blob/main/spring-tx/src/main/java/org/springframework/transaction/annotation/ProxyTransactionManagementConfiguration.java) | 트랜잭션 Advisor 등록 |
